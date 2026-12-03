@@ -3,69 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СКАЗОЧНЫЙ САД | Дебюсси и Равель</title>
+<title>ВИКТОРИНА | Сказочный Сад</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Georgia',serif;background:linear-gradient(135deg,#faf5eb 0%,#f0e6d2 100%);color:#3a2a1a;min-height:100vh;font-size:18px;line-height:1.6}
+body{font-family:'Georgia',serif;background:linear-gradient(135deg,#e8f5e0 0%,#d4e8c4 50%,#e8f5e0 100%);color:#2d4a20;min-height:100vh;font-size:18px;line-height:1.6}
 .container{max-width:1200px;margin:0 auto;padding:20px}
-.header{text-align:center;margin-bottom:30px;padding:35px 20px;background:linear-gradient(135deg,#fff9f0,#f5edd6);border-radius:18px;box-shadow:0 8px 30px rgba(139,90,43,.15);border:2px solid #c9a96e}
-.header h1{font-size:3rem;color:#5c3a21;letter-spacing:2px}
-.header .subtitle{font-size:1.2rem;color:#8b6f47;font-style:italic}
+.header{text-align:center;margin-bottom:30px;padding:35px 20px;background:linear-gradient(135deg,#f5faf0,#e8f0d8);border-radius:18px;box-shadow:0 8px 30px rgba(80,120,60,.15);border:2px solid #8fb87a}
+.header h1{font-size:3rem;color:#3a5a2a;letter-spacing:2px}
+.header .subtitle{font-size:1.2rem;color:#5a7a4a;font-style:italic}
+.mode-switch{display:flex;gap:15px;justify-content:center;margin-bottom:25px;flex-wrap:wrap}
+.mode-btn{background:rgba(143,184,122,.15);border:2px solid #8fb87a;border-radius:25px;padding:10px 25px;font-family:'Georgia',serif;font-size:1.05rem;font-weight:700;color:#3a5a2a;cursor:pointer;transition:all .3s}
+.mode-btn.active{background:linear-gradient(135deg,#8fb87a,#5a9a4a);color:#fff;border-color:#5a9a4a}
+.mode-btn:hover{transform:scale(1.05)}
+.number-input{display:none;text-align:center;margin-bottom:25px}
+.number-input.show{display:block}
+.number-input label{font-size:1.15rem;font-weight:600;color:#3a5a2a;margin-right:12px}
+.number-input input{width:80px;font-size:1.5rem;text-align:center;padding:8px;border:2px solid #8fb87a;border-radius:10px;background:#f5faf0;color:#3a5a2a;font-family:'Georgia',serif}
+.number-input button{background:linear-gradient(135deg,#8fb87a,#5a9a4a);border:none;border-radius:25px;padding:10px 30px;font-family:'Georgia',serif;font-size:1.15rem;font-weight:700;color:#fff;cursor:pointer;margin-left:12px}
+.number-input button:hover{transform:scale(1.05)}
+.error-msg{color:#c86464;font-style:italic;margin-top:10px;font-size:1rem;min-height:24px}
 .albums{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
 @media(max-width:900px){.albums{grid-template-columns:1fr}}
-.album{background:linear-gradient(135deg,#fff9f0,#f5edd6);border-radius:16px;padding:20px;border:3px solid #c9a96e;text-align:center}
-.album.d{border-color:#a8c8d8}.album.r{border-color:#f0d5a0}
+.album{background:linear-gradient(135deg,#f5faf0,#e8f0d8);border-radius:16px;padding:20px;border:3px solid #8fb87a;text-align:center}
+.album.d{border-color:#7ab8a0}.album.r{border-color:#d4b87a}
 .album h2{font-size:1.3rem;margin-bottom:10px}
-.album.d h2{color:#6a8a9a}.album.r h2{color:#a08050}
+.album.d h2{color:#3a6a5a}.album.r h2{color:#7a5a2a}
 .album-count{font-size:2rem;font-weight:700;margin:10px 0}
-.album.d .album-count{color:#6a8a9a}.album.r .album-count{color:#a08050}
+.album.d .album-count{color:#3a6a5a}.album.r .album-count{color:#7a5a2a}
 .album-slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.slot{width:40px;height:40px;border-radius:8px;border:2px solid #c9a96e;background:rgba(201,169,110,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;opacity:.3}
-.slot.on{opacity:1;background:rgba(201,169,110,.3)}
-.album.d .slot{border-color:#a8c8d8;background:rgba(168,200,216,.1)}.album.d .slot.on{background:rgba(168,200,216,.4)}
-.album.r .slot{border-color:#f0d5a0;background:rgba(240,213,160,.1)}.album.r .slot.on{background:rgba(240,213,160,.4)}
-.score{text-align:center;margin:20px 0;font-size:1.3rem;font-weight:600;color:#5c3a21}
+.slot{width:40px;height:40px;border-radius:8px;border:2px solid #8fb87a;background:rgba(143,184,122,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;opacity:.3}
+.slot.on{opacity:1;background:rgba(143,184,122,.3)}
+.album.d .slot{border-color:#7ab8a0;background:rgba(122,184,160,.1)}.album.d .slot.on{background:rgba(122,184,160,.4)}
+.album.r .slot{border-color:#d4b87a;background:rgba(212,184,122,.1)}.album.r .slot.on{background:rgba(212,184,122,.4)}
+.score{text-align:center;margin:20px 0;font-size:1.3rem;font-weight:600;color:#3a5a2a}
 .draw-btn-container{text-align:center;margin:30px 0}
-.draw-btn{background:linear-gradient(135deg,#c9a96e,#a07840);border:none;border-radius:40px;padding:18px 55px;font-family:'Georgia',serif;font-size:1.4rem;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 25px rgba(160,120,64,.3);letter-spacing:1px;transition:all .3s}
+.draw-btn{background:linear-gradient(135deg,#8fb87a,#5a9a4a);border:none;border-radius:40px;padding:18px 55px;font-family:'Georgia',serif;font-size:1.4rem;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 25px rgba(90,154,74,.3);letter-spacing:1px;transition:all .3s}
 .draw-btn:hover{transform:scale(1.05)}
 .draw-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(58,42,26,.85);z-index:1000;overflow-y:auto}
-.modal-content{background:linear-gradient(135deg,#fff9f0,#f5edd6);border:3px solid #c9a96e;border-radius:16px;max-width:900px;margin:30px auto;padding:36px}
-.modal-content h2{color:#5c3a21;font-size:1.9rem;margin-bottom:16px;border-bottom:2px solid #c9a96e;padding-bottom:10px}
-.modal-content h3{color:#8b6f47;font-size:1.25rem;margin:16px 0 8px}
-.modal-content p{font-size:1.1rem;line-height:1.7;margin-bottom:10px}
-.example-box{background:rgba(201,169,110,.15);border-left:4px solid #c9a96e;padding:13px;margin:12px 0;border-radius:6px}
-.error-box{background:rgba(205,92,92,.1);border-left:4px solid #cd5c5c;padding:13px;margin:12px 0;border-radius:6px}
-.close-btn{background:linear-gradient(135deg,#6b8e23,#556b2f);border:none;border-radius:25px;padding:14px 40px;font-family:'Georgia',serif;font-size:1.2rem;font-weight:700;color:#fff;cursor:pointer;margin-top:20px}
-.close-btn:hover{transform:scale(1.05)}
-.album-choice{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
-.album-btn{padding:15px;border:3px solid #c9a96e;border-radius:12px;cursor:pointer;font-size:1.1rem;font-weight:600;transition:all .3s;text-align:center}
-.album-btn.d{background:rgba(168,200,216,.2);color:#6a8a9a}.album-btn.d:hover{background:rgba(168,200,216,.4)}
-.album-btn.r{background:rgba(240,213,160,.2);color:#a08050}.album-btn.r:hover{background:rgba(240,213,160,.4)}
-.album-btn.correct{background:rgba(107,142,35,.2);border-color:#6b8e23;color:#6b8e23}
-.album-btn.incorrect{background:rgba(205,92,92,.2);border-color:#cd5c5c;color:#cd5c5c}
-.image-container{margin:16px 0;text-align:center}
-.image-container img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15);border:2px solid #c9a96e}
-.image-caption{font-style:italic;color:#6b5a4a;margin-top:8px;font-size:.95rem}
-.audio-container{margin:16px 0;padding:14px;background:rgba(201,169,110,.12);border:2px solid #c9a96e;border-radius:10px}
-.audio-container audio{width:100%;display:block}
-.audio-title{color:#5c3a21;font-weight:700;font-size:1.02rem;margin-bottom:8px}
-.audio-caption{font-style:italic;color:#6b5a4a;margin-top:8px;font-size:.93rem}
-.question{margin-bottom:20px;padding:16px;background:rgba(255,249,240,.8);border-radius:12px;border:2px solid #c9a96e}
+.used-list{text-align:center;margin:20px 0;font-size:1rem;color:#5a7a4a;font-style:italic}
+.used-list span{display:inline-block;margin:0 4px;padding:3px 8px;background:rgba(143,184,122,.15);border-radius:6px;font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:rgba(30,50,20,.85);z-index:1000;overflow-y:auto}
+.modal-content{background:linear-gradient(135deg,#f5faf0,#e8f0d8);border:3px solid #8fb87a;border-radius:16px;max-width:900px;margin:30px auto;padding:36px;color:#2d4a20}
+.modal-content h2{color:#3a5a2a;font-size:1.9rem;margin-bottom:16px;border-bottom:2px solid #8fb87a;padding-bottom:10px}
+.modal-content h3{color:#5a7a4a;font-size:1.25rem;margin:16px 0 8px}
+.question{margin-bottom:20px;padding:16px;background:rgba(245,250,240,.8);border-radius:12px;border:2px solid #8fb87a}
 .question-text{font-size:1.12rem;margin-bottom:12px;font-weight:600}
 .answers{display:flex;flex-direction:column;gap:9px}
-.answer-option{background:rgba(255,249,240,.9);border:2px solid #c9a96e;border-radius:8px;padding:13px;cursor:pointer;font-size:1.05rem;transition:all .3s}
-.answer-option:hover{background:rgba(201,169,110,.2);transform:translateX(5px)}
-.answer-option.selected{background:rgba(160,120,64,.2);border-color:#a07840}
-.answer-option.correct{background:rgba(107,142,35,.2);border-color:#6b8e23}
-.answer-option.incorrect{background:rgba(205,92,92,.2);border-color:#cd5c5c}
-.hint-btn{background:rgba(201,169,110,.3);border:2px solid #c9a96e;border-radius:20px;padding:6px 16px;color:#5c3a21;cursor:pointer;font-size:.92rem;margin-top:9px}
-.hint-text{display:none;color:#6b5a4a;font-style:italic;margin-top:8px;padding:9px;background:rgba(201,169,110,.12);border-radius:6px}
-.results{display:none;text-align:center;padding:36px;background:linear-gradient(135deg,#fff9f0,#f5edd6);border:3px solid #c9a96e;border-radius:16px;max-width:760px;margin:40px auto}
-.results h2{font-size:2.3rem;margin-bottom:16px;color:#5c3a21}
+.answer-option{background:rgba(245,250,240,.9);border:2px solid #8fb87a;border-radius:8px;padding:13px;cursor:pointer;font-size:1.05rem;transition:all .3s}
+.answer-option:hover{background:rgba(143,184,122,.2);transform:translateX(5px)}
+.answer-option.selected{background:rgba(143,184,122,.25);border-color:#5a9a4a}
+.answer-option.correct{background:rgba(90,154,74,.2);border-color:#5a9a4a}
+.answer-option.incorrect{background:rgba(200,100,100,.2);border-color:#c86464}
+.hint-btn{background:rgba(143,184,122,.3);border:2px solid #8fb87a;border-radius:20px;padding:6px 16px;color:#3a5a2a;cursor:pointer;font-size:.92rem;margin-top:9px}
+.hint-text{display:none;color:#5a7a4a;font-style:italic;margin-top:8px;padding:9px;background:rgba(143,184,122,.12);border-radius:6px}
+.audio-container{margin:16px 0;padding:14px;background:rgba(143,184,122,.12);border:2px solid #8fb87a;border-radius:10px}
+.audio-container audio{width:100%;display:block}
+.audio-title{color:#3a5a2a;font-weight:700;font-size:1.02rem;margin-bottom:8px}
+.audio-caption{font-style:italic;color:#5a7a4a;margin-top:8px;font-size:.93rem}
+.album-choice{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.album-btn{padding:15px;border:3px solid #8fb87a;border-radius:12px;cursor:pointer;font-size:1.1rem;font-weight:600;transition:all .3s;text-align:center}
+.album-btn.d{background:rgba(122,184,160,.2);color:#3a6a5a}.album-btn.d:hover{background:rgba(122,184,160,.4)}
+.album-btn.r{background:rgba(212,184,122,.2);color:#7a5a2a}.album-btn.r:hover{background:rgba(212,184,122,.4)}
+.album-btn.correct{background:rgba(90,154,74,.2);border-color:#5a9a4a;color:#3a5a2a}
+.album-btn.incorrect{background:rgba(200,100,100,.2);border-color:#c86464;color:#7a2a2a}
+.results{display:none;text-align:center;padding:36px;background:linear-gradient(135deg,#f5faf0,#e8f0d8);border:3px solid #d4b87a;border-radius:16px;max-width:760px;margin:40px auto;color:#2d4a20}
+.results h2{font-size:2.3rem;margin-bottom:16px;color:#3a5a2a}
 .results p{font-size:1.2rem;margin-bottom:18px}
-.finale-box{background:rgba(201,169,110,.12);border:2px dashed #c9a96e;border-radius:12px;padding:18px;margin:20px auto;text-align:left;font-style:italic;color:#5c3a21}
-.restart-btn{background:linear-gradient(135deg,#c9a96e,#a07840);border:none;border-radius:25px;padding:14px 38px;font-family:'Georgia',serif;font-size:1.1rem;font-weight:700;color:#fff;cursor:pointer;margin:8px}
+.finale-box{background:rgba(212,184,122,.12);border:2px dashed #d4b87a;border-radius:12px;padding:18px;margin:20px auto;text-align:left;font-style:italic;color:#5a4a2a}
+.restart-btn{background:linear-gradient(135deg,#8fb87a,#5a9a4a);border:none;border-radius:25px;padding:14px 38px;font-family:'Georgia',serif;font-size:1.1rem;font-weight:700;color:#fff;cursor:pointer;margin:8px}
 .restart-btn:hover{transform:scale(1.05)}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:9999}
 @keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
@@ -75,8 +80,20 @@ body{font-family:'Georgia',serif;background:linear-gradient(135deg,#faf5eb 0%,#f
 <body>
 <div class="container">
 <div class="header">
-<h1>🌸 СКАЗОЧНЫЙ САД</h1>
-<div class="subtitle">Два мира импрессионизма: Дебюсси и Равель</div>
+<h1>🎴 ВИКТОРИНА</h1>
+<div class="subtitle">Сказочный Сад: Дебюсси и Равель</div>
+</div>
+
+<div class="mode-switch">
+<button class="mode-btn active" id="mode-random">🎲 Случайная карточка</button>
+<button class="mode-btn" id="mode-number">🔢 По номеру (для урока)</button>
+</div>
+
+<div class="number-input" id="number-input">
+<label>Номер вытянутой карточки:</label>
+<input type="number" id="card-number" min="1" max="20" value="1">
+<button id="show-number-btn">Показать</button>
+<div class="error-msg" id="error-msg"></div>
 </div>
 
 <div class="albums">
@@ -95,8 +112,9 @@ body{font-family:'Georgia',serif;background:linear-gradient(135deg,#faf5eb 0%,#f
 </div>
 
 <div class="score">Баллы: <span id="score">0</span> / 20</div>
+<div class="used-list" id="used-list"></div>
 
-<div class="draw-btn-container">
+<div class="draw-btn-container" id="draw-btn-container">
 <button class="draw-btn" id="draw-btn">🎴 Вытянуть карточку</button>
 </div>
 
@@ -107,34 +125,56 @@ body{font-family:'Georgia',serif;background:linear-gradient(135deg,#faf5eb 0%,#f
 
 <script>
 const cards=[
-// Вопросы (12)
-{id:1,type:'q',world:'d',question:"Кому Дебюсси посвятил «Детский уголок»?",answers:["Своей дочери Шушу","Учителю Клементи","Жене"],correct:0,hint:"Цикл — рассказ о ребёнке.",album:'d'},
-{id:2,type:'q',world:'d',question:"«Доктор Gradus ad Parnassum» — это...",answers:["Серьёзный этюд","Остроумная пародия на этюды Клементи","Колыбельная"],correct:1,hint:"Дебюсси подшучивает.",album:'d'},
-{id:3,type:'q',world:'d',question:"В «Колыбельной слона» мелодия звучит в каком регистре?",answers:["Высоком","Среднем","Низком"],correct:2,hint:"Слон большой и тяжёлый.",album:'d'},
-{id:4,type:'q',world:'d',question:"Что имитирует «Серенада кукле»?",answers:["Трубу","Гитару","Барабан"],correct:1,hint:"Песня под окном.",album:'d'},
-{id:5,type:'q',world:'d',question:"На кого Дебюсси написал «хихикающую» пародию в кэк-уоке?",answers:["На Вагнера","На Бетховена","На Прокофьева"],correct:0,hint:"«Тема томления» из «Тристана и Изольды».",album:'d'},
-{id:6,type:'q',world:'d',question:"Чем отличается первая пьеса цикла — «Gradus ad Parnassum»?",answers:["Это этюд с однообразными пассажами","Это колыбельная","Это танец"],correct:0,hint:"Пародия на техническое упражнение.",album:'d'},
-{id:7,type:'q',world:'r',question:"Для какого состава изначально написана «Моя Матушка-Гусыня»?",answers:["Для оркестра","Для фортепиано в 4 руки","Для солиста"],correct:1,hint:"В расчёте на детское исполнение.",album:'r'},
-{id:8,type:'q',world:'r',question:"Как называется балет, который Равель написал на основе цикла?",answers:["«Сон Флорины»","«Детский уголок»","«Волшебный сад»"],correct:0,hint:"После оркестровки цикла.",album:'r'},
-{id:9,type:'q',world:'r',question:"«Павана красавицы, спящей в лесу» написана по сказке Ш. Перро...",answers:["«Спящая красавица»","«Золушка»","«Красная Шапочка»"],correct:0,hint:"La Belle au bois dormant.",album:'r'},
-{id:10,type:'q',world:'r',question:"«Аленький цветочек» — русская версия сказки о Красавице и Чудовище. Кто автор?",answers:["А.С. Пушкин","С.Т. Аксаков","П.П. Ершов"],correct:1,hint:"Русский писатель XIX века.",album:'r'},
-{id:11,type:'q',world:'r',question:"Какой приём изображает блуждающего мальчика в «Мальчике с пальчик»?",answers:["Пассажи терциями","Синкопы","Громкие аккорды"],correct:0,hint:"Медленные, грустные, «вразнобой».",album:'r'},
-{id:12,type:'q',world:'r',question:"На чём основана «Дурнушка, императрица пагод»?",answers:["На пентатонике","На хроматике","На ладе барокко"],correct:0,hint:"«Китайская гамма» из 5 звуков.",album:'r'},
-
-// Аудио (8)
-{id:13,type:'a',world:'d',audio:"audio1.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Gradus ad Parnassum (Дебюсси)","Колыбельная слона (Дебюсси)","Павана красавицы (Равель)"],correct:0,hint:"Пародия на этюд.",album:'d'},
-{id:14,type:'a',world:'d',audio:"audio2.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Серенада кукле (Дебюсси)","Колыбельная слона (Дебюсси)","Мальчик с пальчик (Равель)"],correct:1,hint:"Низкий регистр, одноголосная мелодия.",album:'d'},
-{id:15,type:'a',world:'d',audio:"audio3.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Снег танцует (Дебюсси)","Серенада кукле (Дебюсси)","Разговоры красавицы и чудовища (Равель)"],correct:1,hint:"Имитация гитары.",album:'d'},
-{id:16,type:'a',world:'d',audio:"audio4.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Маленький пастух (Дебюсси)","Снег танцует (Дебюсси)","Волшебный сад (Равель)"],correct:1,hint:"Мерцание, прозрачность звука.",album:'d'},
-{id:17,type:'a',world:'d',audio:"audio5.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Кэк-уок (Дебюсси)","Маленький пастух (Дебюсси)","Дурнушка (Равель)"],correct:1,hint:"Одноголосная мелодия, одиночество.",album:'d'},
-{id:18,type:'a',world:'d',audio:"audio6.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Кэк-уок (Дебюсси)","Gradus ad Parnassum (Дебюсси)","Павана красавицы (Равель)"],correct:0,hint:"Джазовые синкопы, пародия на Вагнера.",album:'d'},
-{id:19,type:'a',world:'r',audio:"audio7.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Мальчик с пальчик (Равель)","Павана красавицы (Равель)","Снег танцует (Дебюсси)"],correct:1,hint:"Колыбельная, задумчивая.",album:'r'},
-{id:20,type:'a',world:'r',audio:"audio8.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Разговоры красавицы и чудовища (Равель)","Дурнушка (Равель)","Серенада кукле (Дебюсси)"],correct:0,hint:"Контраст регистров: средний и бас.",album:'r'}
+{id:1,type:'q',question:"Кому Дебюсси посвятил «Детский уголок»?",answers:["Своей дочери Шушу","Учителю Клементи","Жене"],correct:0,hint:"Цикл — рассказ о ребёнке.",album:'d'},
+{id:2,type:'q',question:"«Доктор Gradus ad Parnassum» — это...",answers:["Остроумная пародия на этюды Клементи","Серьёзный этюд","Колыбельная"],correct:0,hint:"Дебюсси подшучивает.",album:'d'},
+{id:3,type:'q',question:"В «Колыбельной слона» (Jimbo's Lullaby) мелодия звучит в каком регистре?",answers:["Среднем","Низком","Высоком"],correct:1,hint:"Слон большой и тяжёлый.",album:'d'},
+{id:4,type:'q',question:"Что имитирует «Серенада кукле» (Serenade for the Doll)?",answers:["Трубу","Барабан","Гитару"],correct:2,hint:"Песня под окном.",album:'d'},
+{id:5,type:'q',question:"На кого Дебюсси написал «хихикающую» пародию в «Кукольном кэк-уоке»?",answers:["На Бетховена","На Вагнера","На Прокофьева"],correct:1,hint:"«Тема томления» из «Тристана и Изольды».",album:'d'},
+{id:6,type:'q',question:"Какая пьеса Дебюсси изображает мерцание снега?",answers:["«Маленький пастух»","«Кукольный кэк-уок»","«Снег танцует»"],correct:2,hint:"Самая поэтичная пьеса цикла.",album:'d'},
+{id:7,type:'q',question:"Для какого состава изначально написана «Моя Матушка-Гусыня»?",answers:["Для оркестра","Для солиста","Для фортепиано в 4 руки"],correct:2,hint:"В расчёте на детское исполнение.",album:'r'},
+{id:8,type:'q',question:"Как называется балет, который Равель написал на основе «Матушки-Гусыни»?",answers:["«Детский уголок»","«Сон Флорины»","«Волшебный сад»"],correct:1,hint:"После оркестровки цикла.",album:'r'},
+{id:9,type:'q',question:"«Аленький цветочек» — русская версия сказки о Красавице и Чудовище. Кто автор?",answers:["А.С. Пушкин","П.П. Ершов","С.Т. Аксаков"],correct:2,hint:"Русский писатель XIX века.",album:'r'},
+{id:10,type:'q',question:"Какой приём изображает блуждающего мальчика в «Мальчике с пальчик» (Petit Poucet)?",answers:["Громкие аккорды","Пассажи терциями","Синкопы"],correct:1,hint:"Медленные, грустные, «вразнобой».",album:'r'},
+{id:11,type:'q',question:"На чём основана «Дурнушка, императрица пагод» (Laideronnette)?",answers:["На хроматическом звукоряде","На ладе барокко","На пентатонике"],correct:2,hint:"«Китайская гамма» из 5 звуков.",album:'r'},
+{id:12,type:'q',question:"Как звучит Чудовище в «Разговорах красавицы и чудовища» до превращения?",answers:["В высоком регистре","В среднем","В басу (нижнем регистре)"],correct:2,hint:"Мрачные угловатые фразы. А после превращения — в высоком!",album:'r'},
+{id:13,type:'a',audio:"audio1.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Gradus ad Parnassum (Дебюсси)","Колыбельная слона (Дебюсси)","Павана красавицы (Равель)"],correct:0,hint:"Пародия на этюд.",album:'d'},
+{id:14,type:'a',audio:"audio2.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Колыбельная слона (Дебюсси)","Серенада кукле (Дебюсси)","Мальчик с пальчик (Равель)"],correct:0,hint:"Низкий регистр, одноголосная мелодия.",album:'d'},
+{id:15,type:'a',audio:"audio3.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Снег танцует (Дебюсси)","Серенада кукле (Дебюсси)","Разговоры красавицы и чудовища (Равель)"],correct:1,hint:"Имитация гитары.",album:'d'},
+{id:16,type:'a',audio:"audio4.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Маленький пастух (Дебюсси)","Волшебный сад (Равель)","Снег танцует (Дебюсси)"],correct:2,hint:"Мерцание, прозрачность звука.",album:'d'},
+{id:17,type:'a',audio:"audio5.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Кэк-уок (Дебюсси)","Маленький пастух (Дебюсси)","Дурнушка (Равель)"],correct:1,hint:"Одноголосная мелодия, одиночество.",album:'d'},
+{id:18,type:'a',audio:"audio6.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Gradus ad Parnassum (Дебюсси)","Кэк-уок (Дебюсси)","Павана красавицы (Равель)"],correct:1,hint:"Джазовые синкопы, пародия на Вагнера.",album:'d'},
+{id:19,type:'a',audio:"audio7.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Мальчик с пальчик (Равель)","Павана красавицы (Равель)","Снег танцует (Дебюсси)"],correct:1,hint:"Колыбельная, задумчивая.",album:'r'},
+{id:20,type:'a',audio:"audio8.mp3",title:"🎧 Послушайте фрагмент",caption:"Определите пьесу и композитора.",question:"Какая это пьеса?",answers:["Дурнушка (Равель)","Серенада кукле (Дебюсси)","Разговоры красавицы и чудовища (Равель)"],correct:2,hint:"Контраст регистров: средний и бас.",album:'r'}
 ];
+let currentCard=null,score=0,countD=0,countR=0,usedCards=new Set(),mode='random';
 
-let currentCard=null,score=0,countD=0,countR=0,usedCards=new Set();
+function init(){updateAlbums();updateUsedList();}
 
-function init(){updateAlbums();}
+function setMode(m){
+mode=m;
+document.getElementById('mode-random').classList.toggle('active',m==='random');
+document.getElementById('mode-number').classList.toggle('active',m==='number');
+document.getElementById('number-input').classList.toggle('show',m==='number');
+document.getElementById('draw-btn-container').style.display=m==='random'?'block':'none';
+document.getElementById('error-msg').textContent='';
+}
+
+document.getElementById('mode-random').onclick=()=>setMode('random');
+document.getElementById('mode-number').onclick=()=>setMode('number');
+
+document.getElementById('show-number-btn').onclick=function(){
+const n=parseInt(document.getElementById('card-number').value);
+const err=document.getElementById('error-msg');
+if(isNaN(n)||n<1||n>20){err.textContent='Введите номер от 1 до 20';return;}
+if(usedCards.has(n)){err.textContent='Карточка №'+n+' уже использована';return;}
+if(usedCards.size>=20){showResults();return;}
+err.textContent='';
+const card=cards.find(c=>c.id===n);
+currentCard=card;
+usedCards.add(n);
+showCard(card);
+updateUsedList();
+};
 
 function drawCard(){
 if(usedCards.size>=20){showResults();return;}
@@ -143,6 +183,7 @@ let card=available[Math.floor(Math.random()*available.length)];
 currentCard=card;
 usedCards.add(card.id);
 showCard(card);
+updateUsedList();
 }
 
 function showCard(card){
@@ -151,11 +192,11 @@ let content='';
 if(card.type==='q'){
 let answersHtml='';
 card.answers.forEach((ans,i)=>{answersHtml+=`<div class="answer-option" onclick="selectAnswer(${i})">${ans}</div>`;});
-content=`<h2>📝 Вопрос</h2><div class="question"><div class="question-text">${card.question}</div><div class="answers">${answersHtml}</div><button class="hint-btn" onclick="showHint()">💡 Подсказка</button><div class="hint-text" id="hint">${card.hint}</div></div><div id="album-choice" style="display:none"><h3>В какой альбом положить карточку?</h3><div class="album-choice"><div class="album-btn d" onclick="chooseAlbum('d')">💜 Мир Игрушек (Дебюсси)</div><div class="album-btn r" onclick="chooseAlbum('r')">💛 Мир Сказок (Равель)</div></div></div>`;
+content=`<h2>📝 Карточка №${card.id}</h2><div class="question"><div class="question-text">${card.question}</div><div class="answers">${answersHtml}</div><button class="hint-btn" onclick="showHint()">💡 Подсказка</button><div class="hint-text" id="hint">${card.hint}</div></div><div id="album-choice" style="display:none"><h3>В какой альбом положить карточку?</h3><div class="album-choice"><div class="album-btn d" onclick="chooseAlbum('d')">💜 Мир Игрушек (Дебюсси)</div><div class="album-btn r" onclick="chooseAlbum('r')">💛 Мир Сказок (Равель)</div></div></div>`;
 }else{
 let answersHtml='';
 card.answers.forEach((ans,i)=>{answersHtml+=`<div class="answer-option" onclick="selectAnswer(${i})">${ans}</div>`;});
-content=`<h2>🎧 Аудио-вопрос</h2><div class="audio-container"><div class="audio-title">${card.title}</div><audio controls preload="none"><source src="${card.audio}" type="audio/mpeg">Браузер не поддерживает аудио.</audio><div class="audio-caption">${card.caption}</div></div><div class="question"><div class="question-text">${card.question}</div><div class="answers">${answersHtml}</div><button class="hint-btn" onclick="showHint()">💡 Подсказка</button><div class="hint-text" id="hint">${card.hint}</div></div><div id="album-choice" style="display:none"><h3>В какой альбом положить карточку?</h3><div class="album-choice"><div class="album-btn d" onclick="chooseAlbum('d')">💜 Мир Игрушек (Дебюсси)</div><div class="album-btn r" onclick="chooseAlbum('r')">💛 Мир Сказок (Равель)</div></div></div>`;
+content=`<h2>🎧 Карточка №${card.id}</h2><div class="audio-container"><div class="audio-title">${card.title}</div><audio controls preload="none"><source src="${card.audio}" type="audio/mpeg">Браузер не поддерживает аудио.</audio><div class="audio-caption">${card.caption}</div></div><div class="question"><div class="question-text">${card.question}</div><div class="answers">${answersHtml}</div><button class="hint-btn" onclick="showHint()">💡 Подсказка</button><div class="hint-text" id="hint">${card.hint}</div></div><div id="album-choice" style="display:none"><h3>В какой альбом положить карточку?</h3><div class="album-choice"><div class="album-btn d" onclick="chooseAlbum('d')">💜 Мир Игрушек (Дебюсси)</div><div class="album-btn r" onclick="chooseAlbum('r')">💛 Мир Сказок (Равель)</div></div></div>`;
 }
 c.innerHTML=content;
 m.style.display='block';
@@ -186,7 +227,7 @@ btns.forEach(btn=>{if(btn.classList.contains(world))btn.classList.add('incorrect
 }
 document.getElementById('score').textContent=score;
 updateAlbums();
-setTimeout(()=>{document.getElementById('modal').style.display='none';if(usedCards.size>=20)showResults();},1500);
+setTimeout(()=>{document.getElementById('modal').style.display='none';if(usedCards.size>=20)showResults();},1800);
 }
 
 function updateAlbums(){
@@ -198,8 +239,16 @@ for(let i=0;i<10;i++){const s1=document.createElement('div');s1.className='slot'
 for(let i=0;i<10;i++){const s2=document.createElement('div');s2.className='slot'+(i<countR?' on':'');s2.textContent='🌼';sr.appendChild(s2);}
 }
 
+function updateUsedList(){
+const ul=document.getElementById('used-list');
+if(usedCards.size===0){ul.innerHTML='';return;}
+const nums=[...usedCards].sort((a,b)=>a-b);
+ul.innerHTML='Использованные: '+nums.map(n=>`<span>№${n}</span>`).join(' ');
+}
+
 function showResults(){
 document.getElementById('draw-btn').style.display='none';
+document.getElementById('show-number-btn').style.display='none';
 const r=document.getElementById('results');
 r.style.display='block';
 const finale=`<div class="finale-box">🌸 Сад расцвёл! Дебюсси и Равель были друзьями и оба принадлежали к импрессионизму. Мир Игрушек и Мир Сказок — это два цветника одной волшебной страны, где музыка рисует свет, туман и сказку.</div>`;
@@ -207,11 +256,12 @@ r.innerHTML=`<h2>🌸 Итоги</h2><p>Собрано баллов: <strong>${s
 createConfetti();
 }
 
-function createConfetti(){const cols=['#a8c8d8','#f0d5a0','#c9a96e','#6b8e23','#d4a574'];for(let i=0;i<100;i++){setTimeout(()=>{const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.backgroundColor=cols[Math.floor(Math.random()*cols.length)];c.style.animationDuration=(Math.random()*3+2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);},i*30);}}
+function createConfetti(){const cols=['#7ab8a0','#d4b87a','#8fb87a','#c86464','#a0c890'];for(let i=0;i<100;i++){setTimeout(()=>{const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.backgroundColor=cols[Math.floor(Math.random()*cols.length)];c.style.animationDuration=(Math.random()*3+2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);},i*30);}}
 
-function restart(){score=0;countD=0;countR=0;usedCards.clear();document.getElementById('score').textContent=0;document.getElementById('results').style.display='none';document.getElementById('draw-btn').style.display='block';updateAlbums();}
+function restart(){score=0;countD=0;countR=0;usedCards.clear();document.getElementById('score').textContent=0;document.getElementById('results').style.display='none';document.getElementById('draw-btn').style.display='block';document.getElementById('show-number-btn').style.display='inline-block';document.getElementById('card-number').value='1';document.getElementById('error-msg').textContent='';updateAlbums();updateUsedList();}
 
 document.getElementById('draw-btn').onclick=drawCard;
+document.getElementById('card-number').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('show-number-btn').click();});
 window.onclick=e=>{if(e.target===document.getElementById('modal')){document.getElementById('modal').style.display='none';}};
 init();
 </script>
